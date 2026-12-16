@@ -6,7 +6,7 @@ const roles = [
   {
     role: "Big CSters Mentor",
     organization: "University of Waterloo Women in Computer Science",
-    period: "October 2026 — Present",
+    period: "October 2026",
     description:
       "Mentoring three first-year students, discussing skill development, co-op, getting involved in research, and adapting to university life.",
   },

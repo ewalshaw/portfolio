@@ -6,12 +6,14 @@ const experiences = [
   {
     role: "Business Technology Analyst Intern",
     company: "Manulife",
-    period: "September 2026 — Present",
+    period: "September — December 2026",
     location: "Toronto, ON",
     highlights: [
-      "Building an AI-enabled forecasting tool in Python to improve Azure budgeting.",
+      "Engineered an automated Azure cloud spend forecasting system, integrating 8+ statistical models, rolling-origin backtesting, and model selection to reduce forecasting error by 32%.",
+      "Developed a Python application implementing automated model evaluation, parameter optimization, and interactive visualizations using Streamlit, Plotly, and scikit-learn.",
+      "Built a Java-based AI forecasting assistant using Akka, grounded in forecast data and model diagnostics to automate contextual analysis and report generation.",
     ],
-    tags: ["Python", "Forecasting", "Microsoft Azure"],
+    tags: ["Python", "Java", "scikit-learn", "pandas", "NumPy", "Microsoft Azure"],
   },
   {
     role: "Software Developer Intern",
@@ -46,7 +48,18 @@ const experiences = [
     highlights: [
       "Built an AI-powered learning tool for hardware design courses using Gemini and Google AI Studio, in an 8-week interdisciplinary program with Master's/PhD students and Google mentors.",
       "Presented prototype and user testing results at the Google-UWaterloo Symposium on the Future of Learning.",
-      "Selected as 1 of 5 students for a panel interview with Google featured on their blog.",
+      <>
+        Selected as 1 of 5 students for a panel interview with Google featured on their{" "}
+        <a
+          href="https://blog.google/products-and-platforms/products/education/university-of-waterloo-futures-lab/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-azure hover:underline"
+        >
+          blog
+        </a>
+        .
+      </>,
     ],
     tags: ["Gemini", "Google AI Studio", "UX Design", "AI Prototyping"],
   },
@@ -108,8 +121,8 @@ export default function WorkHistory() {
               <h3 className="font-mono text-lg font-semibold text-foreground">{exp.role}</h3>
               <p className="font-mono text-sm text-azure mb-3">{exp.company}</p>
               <ul className="font-mono text-sm text-foreground/70 leading-relaxed mb-4 max-w-3xl list-disc space-y-2 pl-5">
-                {exp.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
+                {exp.highlights.map((highlight, highlightIndex) => (
+                  <li key={highlightIndex}>{highlight}</li>
                 ))}
               </ul>
               <div className="flex flex-wrap gap-2">

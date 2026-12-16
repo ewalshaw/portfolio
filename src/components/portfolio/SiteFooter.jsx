@@ -1,11 +1,12 @@
 import React from "react";
 import { Mail, Linkedin, Github, FileText, MapPin, Globe, GraduationCap } from "lucide-react";
+import { SHOW_LOCATION } from "@/lib/siteFlags";
 
 const contactLinks = [
   { label: "Email", display: "erinwalshaw@outlook.com", href: "mailto:erinwalshaw@outlook.com", icon: Mail },
   { label: "LinkedIn", display: "linkedin.com/in/erinwalshaw", href: "https://www.linkedin.com/in/erinwalshaw/", icon: Linkedin },
   { label: "GitHub", display: "github.com/ewalshaw", href: "https://github.com/ewalshaw", icon: Github },
-  { label: "Resume", display: "Erin Walshaw Resume Fall 2026.pdf", href: "/Erin%20Walshaw%20Resume%20Fall%202026.pdf", icon: FileText },
+  { label: "Resume", display: "Erin Walshaw - December 2026 Resume.pdf", href: "/Erin%20Walshaw%20-%20December%202026%20Resume.pdf", icon: FileText },
 ].filter((link) => link.href);
 
 export default function SiteFooter() {
@@ -33,9 +34,11 @@ export default function SiteFooter() {
             <p className="flex items-center gap-2">
               <GraduationCap size={14} /> CS &amp; AI · Economics · University of Waterloo
             </p>
-            <p className="flex items-center gap-2">
-              <MapPin size={14} /> Toronto, open to relocation
-            </p>
+            {SHOW_LOCATION && (
+              <p className="flex items-center gap-2">
+                <MapPin size={14} /> Toronto, open to relocation
+              </p>
+            )}
             <p className="flex items-center gap-2">
               <Globe size={14} /> Canada &amp; UK dual citizenship
             </p>

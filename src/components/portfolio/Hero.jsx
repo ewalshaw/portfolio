@@ -1,12 +1,13 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FileText, Linkedin, Github, Mail, BriefcaseBusiness, MapPin } from "lucide-react";
+import { SHOW_LOCATION } from "@/lib/siteFlags";
 
 const links = [
   { label: "Email", href: "mailto:erinwalshaw@outlook.com", icon: Mail, accent: "azure" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/erinwalshaw/", icon: Linkedin, accent: "azure" },
   { label: "GitHub", href: "https://github.com/ewalshaw", icon: Github, accent: "azure" },
-  { label: "Resume", href: "/Erin%20Walshaw%20Resume%20Fall%202026.pdf", icon: FileText, accent: "azure" },
+  { label: "Resume", href: "/Erin%20Walshaw%20-%20December%202026%20Resume.pdf", icon: FileText, accent: "azure" },
 ];
 const availableLinks = links.filter((link) => link.href);
 
@@ -68,12 +69,14 @@ export default function Hero() {
           >
             <div className="flex items-center gap-2">
               <BriefcaseBusiness size={17} className="text-mint shrink-0" />
-              <span>Business Technology Analyst Intern at Manulife</span>
+              <span>Prev @ Manulife &amp; Poket</span>
             </div>
-            <div className="flex items-center gap-2">
-              <MapPin size={17} className="text-azure shrink-0" />
-              <span>Toronto, open to relocation</span>
-            </div>
+            {SHOW_LOCATION && (
+              <div className="flex items-center gap-2">
+                <MapPin size={17} className="text-azure shrink-0" />
+                <span>Toronto, open to relocation</span>
+              </div>
+            )}
           </motion.div>
           <motion.p
             className="font-mono text-lg text-foreground/80 mb-3 leading-relaxed"
